@@ -65,11 +65,40 @@ The Rust emitter is one backend; the baked format (anchors with
 quadrant masks + typed edges + checksums) is trivially portable to
 any language.
 
-## Alphabet
+## Character set
 
-`23456789ABCDEFGHJKMNPQRSTUVWXYZ` — 31 glyphs, Crockford-style:
-no `0/O`, no `1/I/L`. Born as the label face of a parts-registry
-system whose ids use exactly this alphabet.
+Exactly **31 glyphs**, uppercase alphanumeric, Crockford-style
+no-lookalike:
+
+```
+2 3 4 5 6 7 8 9
+A B C D E F G H   J K   M N   P Q R S T U V W X Y Z
+```
+
+Deliberately excluded: `0 1 I L O` (and all lowercase, punctuation,
+and space). The exclusions are channel-safety, not laziness: ids in
+this alphabet survive being read aloud, handwritten, and retyped —
+`O` can never be a valid symbol, so it is always detectably a typo.
+nx75 was born as the label face of a parts-registry system whose ids
+use exactly this set; codepoints map to their ASCII values, all other
+codepoints are intentionally absent.
+
+## Installable fonts
+
+`tools/emit_bdf.py` emits one BDF bitmap font per integer scale,
+each parity-dispatched to its optical master:
+
+| file | k | master |
+|---|---|---|
+| `fonts/nx75-10x14.bdf` | 2 | v1 |
+| `fonts/nx75-15x21.bdf` | 3 | v2 |
+| `fonts/nx75-20x28.bdf` | 4 | v1 |
+| `fonts/nx75-30x42.bdf` | 6 | v1 |
+| `fonts/nx75-40x56.bdf` | 8 | v1 |
+
+No scalable outline format is provided on purpose: nx75 is defined
+per integer pixel scale — arbitrary-size antialiased rasterization is
+exactly what it exists to avoid.
 
 ## License
 
